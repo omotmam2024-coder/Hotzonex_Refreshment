@@ -23,9 +23,22 @@ npm run lint
 npm run build     # production build in dist/
 ```
 
-Copy `.env.example` to `.env.local` to point the app at a different Supabase project
-(`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`). Tables used: `stock_batches`, `daily_sales`,
-`credit_entries`, `app_users`.
+## Database
+
+The app uses the **Refreshment** Supabase project (`tnxwafutidbcutkuplnw`). To set up a new
+project, run `supabase/schema.sql` in its SQL editor. It creates the tables (`stock_batches`,
+`daily_sales`, `credit_entries`, `app_users`), the sign-in function and the access rules.
+To use a different project, copy `.env.example` to `.env.local` and fill in
+`VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (the publishable key).
+
+**Users.** Passwords are stored as bcrypt hashes, and the app can't read the users table.
+To add a user or reset a password, run this in the Supabase SQL editor:
+
+```sql
+select public.app_set_user('name@example.com', 'Full Name', 'a-strong-password', 'staff');
+-- roles: admin | manager | staff | viewer
+-- to disable someone: update public.app_users set active = false where email = 'name@example.com';
+```
 
 ## Code layout
 

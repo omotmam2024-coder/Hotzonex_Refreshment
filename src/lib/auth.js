@@ -1,8 +1,9 @@
-import { sbFetch, enc } from "./db.js";
+import { sbFetch } from "./db.js";
 
-// Logs in against the app_users table (unchanged from the original app).
+// Signs in through the app_login() database function: passwords are bcrypt-hashed and the
+// app_users table itself is never readable with the public key (see supabase/schema.sql).
 export const login = (email, password) =>
-  sbFetch(`/app_users?email=eq.${enc(email)}&password=eq.${enc(password)}&active=eq.true`);
+  sbFetch(`/rpc/app_login`, { method: "POST", body: JSON.stringify({ p_email: email, p_password: password }) });
 
 export const ROLES = {
   admin:   { label: "Admin",   tone: "teal",   canDelete: true,  canEdit: true  },

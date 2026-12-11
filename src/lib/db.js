@@ -1,6 +1,7 @@
 // Supabase REST access. One generic table factory replaces the three copy-pasted CRUD objects.
-const SUPA_URL = import.meta.env.VITE_SUPABASE_URL || "https://tpeffpenponsufclvyvo.supabase.co";
-const SUPA_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRwZWZmcGVucG9uc3VmY2x2eXZvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyMTk3NDQsImV4cCI6MjA5Njc5NTc0NH0.g_qr4rzg7pojunRetY_0Jbw5BfqrB8GAL31X9DMjdZw";
+const SUPA_URL = import.meta.env.VITE_SUPABASE_URL || "https://tnxwafutidbcutkuplnw.supabase.co";
+// publishable key: safe to ship in the browser; data is protected by RLS (supabase/schema.sql)
+const SUPA_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || "sb_publishable_IifrTU90ljwSmyY-_CZOgA_OQ9zz_1X";
 
 const HEADERS = {
   "Content-Type": "application/json",
