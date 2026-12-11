@@ -1,0 +1,53 @@
+/* Print preview overlay + white paper reports */
+.print-overlay { position: fixed; inset: 0; z-index: 100; overflow-y: auto; background: #4A5868; }
+.print-bar { position: sticky; top: 0; display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.print-bar__title { flex: 1; font-weight: 600; }
+.paper {
+  max-width: 800px; margin: 22px auto 40px; padding: 38px 42px; background: #fff; color: #111827; border-radius: 4px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.35); font: 400 13px/1.5 var(--font-ui); font-variant-numeric: tabular-nums;
+  --p-soft: #5B6676; --p-line: #D6DCE3; --p-lite: #F1F4F7; --p-brand: #0B7A6A; --p-red: #B42318; --p-green: #11703F;
+}
+.paper__head { display: grid; grid-template-columns: 1fr auto; gap: 14px 20px; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 2px solid #111827; }
+.paper__brand { display: flex; align-items: center; gap: 14px; color: #111827; }
+.paper__name { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.paper__soft { color: var(--p-soft); font-size: 12px; }
+.paper__printed { text-align: right; font-size: 11px; color: var(--p-soft); }
+.paper__printed strong { color: #111827; display: block; }
+.paper__title { grid-column: 1 / -1; font-family: var(--font-display); font-size: 17px; font-weight: 650; color: var(--p-brand); }
+.paper__meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 16px; }
+.paper__meta strong { font-size: 15px; }
+.paper__meta .r { text-align: right; }
+.paper__big { font-size: 17px !important; }
+.paper__brandtext { color: var(--p-brand); font-size: 16px; }
+.paper__lead { margin-bottom: 14px; }
+.paper__lead strong { color: #111827; }
+.paper__scroll { overflow-x: auto; }
+.paper__table { width: 100%; min-width: 520px; border-collapse: collapse; }
+.paper__table th { text-align: left; font-weight: 700; background: var(--p-lite); padding: 7px 8px; border-bottom: 1px solid var(--p-line); }
+.paper__table td { padding: 7px 8px; border-bottom: 1px solid var(--p-line); }
+.paper__table .r { text-align: right; white-space: nowrap; }
+.paper__table tfoot td { font-weight: 700; border-top: 1.5px solid #111827; }
+.paper__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px; margin-top: 22px; }
+.paper__h2 { font-family: var(--font-display); font-size: 13px; font-weight: 650; color: var(--p-soft); margin-bottom: 8px; }
+.paper__kv { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid var(--p-line); }
+.paper__kv span:first-child { color: var(--p-soft); }
+.paper__kv span:last-child { font-weight: 600; }
+.paper__kv--final { border-bottom: 0; padding-top: 9px; font-weight: 800; }
+.paper__kv--final span:first-child { color: #111827; }
+.paper__kv--final span:last-child { font-weight: 800; }
+.paper__kv--rule { margin-top: 18px; padding-top: 14px; border-top: 2px solid #111827; font-size: 15px; }
+.paper__kv--rule span:last-child { font-size: 18px; }
+.paper .pos { color: var(--p-green); } .paper .neg { color: var(--p-red); }
+.paper__figs { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 22px; }
+.paper__figs strong { font-family: var(--font-display); font-size: 15px; }
+.paper__sign { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 34px; padding-top: 12px; border-top: 1px solid var(--p-line); font-size: 11px; color: var(--p-soft); }
+@media (max-width: 767px) { .paper { margin: 10px; padding: 22px 18px; } .paper__head { grid-template-columns: 1fr; } .paper__printed { text-align: left; } }
+
+@media print {
+  body * { visibility: hidden !important; }
+  .paper, .paper * { visibility: visible !important; }
+  .print-overlay { position: static; background: none; overflow: visible; }
+  .paper { position: absolute; left: 0; top: 0; width: 100%; max-width: none; margin: 0; padding: 0; box-shadow: none; }
+  .no-print { display: none !important; }
+  @page { margin: 14mm; }
+}
