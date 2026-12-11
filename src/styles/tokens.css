@@ -1,0 +1,61 @@
+/* Hotzonex design tokens — refined dark navy + teal, with a light counterpart. */
+:root,
+[data-theme="dark"] {
+  --bg: #0A1622;          /* ink */
+  --surface: #0F2133;     /* deep */
+  --surface-2: #132A40;   /* raised rows, inputs */
+  --sunken: #081320;      /* table heads, wells */
+  --line: #1C3550;
+  --line-soft: #152A40;
+  --text: #E4ECF3;
+  --text-2: #B3C3D3;
+  --muted: #7C93AB;
+  --brand: #19D3B5;       /* teal */
+  --brand-ink: #04211C;   /* text on teal */
+  --brand-wash: rgba(25, 211, 181, 0.10);
+  --info: #5B9DF5;
+  --warn: #F2B544;        /* amber: credit, low stock */
+  --warn-wash: rgba(242, 181, 68, 0.12);
+  --neg: #EF6459;         /* coral: loss, out, delete */
+  --neg-wash: rgba(239, 100, 89, 0.12);
+  --pos: #3DDC97;
+  --pos-wash: rgba(61, 220, 151, 0.12);
+  --violet: #A99BF5;
+  --overlay: rgba(3, 9, 16, 0.66);
+  --shadow-pop: 0 24px 60px -12px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #F3F6F9;
+  --surface: #FFFFFF;
+  --surface-2: #F7F9FB;
+  --sunken: #EEF2F6;
+  --line: #D9E2EB;
+  --line-soft: #E7EDF3;
+  --text: #0E1B28;
+  --text-2: #33475B;
+  --muted: #5B6E82;
+  --brand: #0B8A78;
+  --brand-ink: #FFFFFF;
+  --brand-wash: rgba(11, 138, 120, 0.08);
+  --info: #2563C9;
+  --warn: #A86A0B;
+  --warn-wash: rgba(214, 140, 20, 0.12);
+  --neg: #C93A2F;
+  --neg-wash: rgba(201, 58, 47, 0.09);
+  --pos: #12804F;
+  --pos-wash: rgba(18, 128, 79, 0.10);
+  --violet: #6A55D6;
+  --overlay: rgba(14, 27, 40, 0.45);
+  --shadow-pop: 0 24px 60px -16px rgba(14, 27, 40, 0.28);
+  color-scheme: light;
+}
+:root {
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-ui: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* type scale: 12 / 14 / 16 / 20 / 28 / 40 */
+  --fs-xs: 0.75rem; --fs-sm: 0.875rem; --fs-md: 1rem; --fs-lg: 1.25rem; --fs-xl: 1.75rem; --fs-2xl: 2.5rem;
+  --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-pill: 999px;
+  --sidebar-w: 232px; --topbar-h: 64px; --tabbar-h: 64px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

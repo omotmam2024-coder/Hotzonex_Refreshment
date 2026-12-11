@@ -17,5 +17,13 @@ export default defineConfig([
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
+    rules: {
+      // context modules export their hook next to the provider
+      'react-refresh/only-export-components': ['error', {
+        allowConstantExport: true,
+        allowExportNames: ['useApp', 'useTheme', 'useChartColors', 'useToast', 'useDraft', 'stockTone', 'CHART'],
+      }],
+    },
   },
+  { files: ['scripts/**', '*.config.js'], languageOptions: { globals: globals.node } },
 ])
